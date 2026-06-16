@@ -7,7 +7,6 @@ from dotenv import load_dotenv
 
 load_dotenv()
 DTOOLS_API_KEY = getenv("DTOOLS_API_KEY")
-DTOOLS_TEST_PROJECT_NUMBER = getenv("DTOOLS_TEST_PROJECT_NUMBER")
 DTOOLS_TEST_PROJECT_ID = getenv("DTOOLS_TEST_PROJECT_ID")
 
 def test_version():
@@ -15,13 +14,13 @@ def test_version():
 
 def test_get_projects():
     client = SubscribeProjectsAPI(api_key=DTOOLS_API_KEY)
-    response = client.get_projects(project_number=DTOOLS_TEST_PROJECT_NUMBER)
+    response = client.get_projects(include_archived=True)
     assert response.status_code == 200
     assert response.json() is not None
 
 def test_get_projects_as_frame():
     client = SubscribeProjectsAPI(api_key=DTOOLS_API_KEY)
-    df = client.get_projects(project_number=DTOOLS_TEST_PROJECT_NUMBER, as_frame=True)
+    df = client.get_projects(include_archived=True, as_frame=True)
     print(df.head())
     assert isinstance(df, pd.DataFrame)
     assert not df.empty
