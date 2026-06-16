@@ -1,0 +1,10 @@
+# Ignore Python bytecode cache 
+__pycache__
+
+# Ignore environment variable files
+.env
+
+# Other adhoc files
+sql/* 
+/test.py
+jobs/*
