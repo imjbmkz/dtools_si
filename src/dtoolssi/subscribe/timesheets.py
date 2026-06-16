@@ -8,9 +8,9 @@ class SubscribeTimeSheetsAPI(DToolsSI):
 
     def get_timesheets(
         self,
-        clients: Optional[list[int]] = None,
+        clients: list[str] = None,
         include_imported: bool = False,
-        search_text: Optional[str] = None,
+        search_text: str = None,
         include_deleted: bool = False,
         page_number: int = 1,
         page_size: int = 50,

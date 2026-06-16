@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import requests
 from typing import Any, Dict, Optional
+from abc import ABC, abstractmethod
 
 
 class DToolsSI:
@@ -37,3 +38,18 @@ class DToolsSI:
         )
         response.raise_for_status()
         return response
+    
+class DToolsObject(ABC):
+    """
+    Abstract base class for D-Tools SI objects.
+    """
+
+    def __init__(self, api_key: str, timeout: int = 60) -> None:
+        self.api_key = api_key
+        self.timeout = timeout
+        self.headers = {
+            "X-DTSI-ApiKey": api_key,   # Required authentication header
+            "Content-Type": "application/json"
+        }
+
+    
