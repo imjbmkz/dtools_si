@@ -78,6 +78,7 @@ class DToolsSI:
         resource: str,
         clients: list[str] = None,
         progresses: list[str] = None,
+        statuses: list[str] = None,
         project_id: str = None,
         include_imported: bool = False,
         include_archived: bool = False,
@@ -106,6 +107,10 @@ class DToolsSI:
         if progresses:
             for i, v in enumerate(progresses):
                 params[f"progresses[{i}]"] = v
+
+        if statuses:
+            for i, v in enumerate(statuses):
+                params[f"statuses[{i}]"] = v
 
         params_no_none = remove_none_values(params)
 
