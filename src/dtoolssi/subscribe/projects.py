@@ -7,6 +7,8 @@ from dtoolssi.utils import remove_none_values
 
 class SubscribeProjectsAPI(DToolsSI):
 
+    resource = "/Subscribe/Projects"
+
     def get_projects(
         self,
         clients: list[str] = None,
@@ -23,7 +25,7 @@ class SubscribeProjectsAPI(DToolsSI):
         Get projects and change orders published by a SI user.
         """
         return self._get_resource(
-            resource = "/Subscribe/Projects",
+            resource = self.resource,
             clients = clients,
             progresses = progresses,
             include_imported = include_imported,
@@ -46,7 +48,7 @@ class SubscribeProjectsAPI(DToolsSI):
         Get a specific project or change order for a given project id published by a SI user.
         """
         return self._get_resource_id(
-            resource = "/Subscribe/Projects",
+            resource = self.resource,
             id = project_id,
             coNumber = co_number,
             aggregateBy = aggregate_by,
@@ -58,7 +60,7 @@ class SubscribeProjectsAPI(DToolsSI):
         Get project comments published by a SI user.
         """
         return self._get_resource_id(
-            resource = "/Subscribe/Projects",
+            resource = self.resource,
             id = project_id,
             pageNumber = page_number,
             pageSize = page_size,
@@ -69,7 +71,7 @@ class SubscribeProjectsAPI(DToolsSI):
         Mark a project or change order as imported for a given project id.
         """
         return self._mark_as_imported(
-            resource = "/Subscribe/Projects",
+            resource = self.resource,
             id = project_id,
             coNumber = co_number,
         )

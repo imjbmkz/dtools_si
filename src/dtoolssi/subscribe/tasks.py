@@ -6,6 +6,8 @@ from ..client import DToolsSI
 
 class SubscribeTasksAPI(DToolsSI):
 
+    resource = "/Subscribe/Tasks"
+
     def get_tasks(
         self,
         clients: list[str] = None,
@@ -20,48 +22,50 @@ class SubscribeTasksAPI(DToolsSI):
         """
         Get tasks published by a SI user.
         """
-        params = {
-            "projectId": project_id,
-            "includeImported": include_imported,
-            "searchText": search_text,
-            "includeDeleted": include_deleted,
-            "pageNumber": page_number,
-            "pageSize": page_size,
-        }
-
-        if clients:
-            for i, v in enumerate(clients):
-                params[f"clients[{i}]"] = v
-
-        if progresses:
-            for i, v in enumerate(progresses):
-                params[f"progresses[{i}]"] = v
-
-        return self._request("GET", "/Subscribe/Tasks", params=params)
+        return self._get_resource(
+            resource = self.resource,
+            clients = clients,
+            progresses = progresses,
+            project_id = project_id,
+            include_imported = include_imported,
+            search_text = search_text,
+            include_deleted = include_deleted,
+            page_number = page_number,
+            page_size = page_size,
+        )
     
     def get_task(self, task_id: str):
         """Get a task for a given task id.
         """
-        params = {"id": task_id}
-        return self._request("GET", "/Subscribe/Tasks", params=params)
+        return self._get_resource_id(
+            resource = self.resource,
+            id = task_id,
+        )
 
     def get_mobile_install_site_notes(self, task_id: str):
         """
         Get Mobile Install task site notes for a given task id
         """
-        params = {"id": task_id}
-        return self._request("GET", "/Subscribe/Tasks/GetMobileInstallSiteNotes", params=params)
+        return self._get_resource_id(
+            resource = self.resource + "/GetMobileInstallSiteNotes",
+            id = task_id,
+        )
     
     def get_tasks_by_project(self, project_id: str):
         """
         Get a tasks for a given project id.
         """
-        params = {"projectId": project_id}
-        return self._request("GET", "/Subscribe/Tasks", params=params)
+        return self._get_resource_id(
+            resource = self.resource,
+            id = None,
+            projectId = project_id
+        )
 
     def mark_task_as_imported(self, task_id: str) -> Any:
         """
         Mark a task as imported for a given task id.
         """
-        params = {"id": task_id}
-        return self._request("PUT", "/Subscribe/Task/MarkAsImported", params=params)
+        return self._mark_as_imported(
+                resource = "/Subscribe/Task/MarkAsImported",
+                id = task_id,
+            )

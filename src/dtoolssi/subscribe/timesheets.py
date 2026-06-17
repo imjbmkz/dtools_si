@@ -6,6 +6,8 @@ from ..client import DToolsSI
 
 class SubscribeTimeSheetsAPI(DToolsSI):
 
+    resource = "/Subscribe/TimeSheets"
+
     def get_timesheets(
         self,
         clients: list[str] = None,
@@ -18,30 +20,30 @@ class SubscribeTimeSheetsAPI(DToolsSI):
         """
         Get time sheets published by a SI user.
         """
-        params = {
-            "includeImported": include_imported,
-            "searchText": search_text,
-            "includeDeleted": include_deleted,
-            "pageNumber": page_number,
-            "pageSize": page_size,
-        }
-
-        if clients:
-            for i, v in enumerate(clients):
-                params[f"clients[{i}]"] = v
-
-        return self._request("GET", "/Subscribe/TimeSheets", params=params)
+        return self._get_resource(
+            resource = self.resource,
+            clients = clients,
+            include_imported = include_imported,
+            search_text = search_text,
+            include_deleted = include_deleted,
+            page_number = page_number,
+            page_size = page_size,
+        )
 
     def get_timesheet(self, timesheet_id: int) -> dict:
         """
         Get a time sheet for a given time sheet id
         """
-        params = {"id": timesheet_id}
-        return self._request("GET", "/Subscribe/TimeSheets", params=params)
+        return self._get_resource_id(
+            resource = self.resource,
+            id = timesheet_id,
+        )
     
     def mark_timesheet_as_imported(self, timesheet_id: int) -> dict:
         """
         Mark a time sheet as imported for a given time sheet id
         """
-        params = {"id": timesheet_id}
-        return self._request("PUT", "/Subscribe/TimeSheets/MarkAsImported", params=params)
+        return self._mark_as_imported(
+            resource = self.resource,
+            id = timesheet_id,
+        )
