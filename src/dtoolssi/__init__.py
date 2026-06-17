@@ -9,6 +9,9 @@ except PackageNotFoundError:
 from dtoolssi.client import DToolsSI
 from dtoolssi.subscribe.projects import SubscribeProjectsAPI
 from dtoolssi.subscribe.timesheets import SubscribeTimeSheetsAPI
+from dtoolssi.subscribe.tasks import SubscribeTasksAPI
+from dtoolssi.subscribe.service_orders import SubscribeServiceOrdersAPI
+from dtoolssi.subscribe.service_plans import SubscribeServicePlansAPI
 from dtoolssi.utils import remove_none_values
 
 __all__ = [
@@ -16,4 +19,7 @@ __all__ = [
     "DToolsSI",
     "SubscribeProjectsAPI",
     "SubscribeTimeSheetsAPI",
+    "SubscribeTasksAPI",
+    "SubscribeServiceOrdersAPI",
+    "SubscribeServicePlansAPI",
 ]
