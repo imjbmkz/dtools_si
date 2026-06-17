@@ -4,7 +4,12 @@ __pycache__
 # Ignore environment variable files
 .env
 
+# Ignore virtual environment
+.venv/
+env/
+
 # Other adhoc files
 sql/* 
 /test.py
 jobs/*
+main.py
