@@ -18,37 +18,22 @@ class SubscribeProjectsAPI(DToolsSI):
         page_number: int = 1,
         page_size: int = 50,
         project_number: str = None,
-        as_frame: bool = False,
     ) -> dict:
         """
         Get projects and change orders published by a SI user.
         """
-        params = {
-            "includeImported": include_imported,
-            "includeArchived": include_archived,
-            "searchText": search_text,
-            "includeDeleted": include_deleted,
-            "pageNumber": page_number,
-            "pageSize": page_size,
-            "projectNumber": project_number,
-        }
-
-        if clients:
-            for i, v in enumerate(clients):
-                params[f"clients[{i}]"] = v
-
-        if progresses:
-            for i, v in enumerate(progresses):
-                params[f"progresses[{i}]"] = v
-
-        params_no_none = remove_none_values(params)
-
-        response = self._request("GET", "/Subscribe/Projects", params=params_no_none)
-
-        # if as_frame:
-        #     return pd.DataFrame(response.json()["Projects"])
-
-        return response
+        return self._get_resource(
+            resource = "/Subscribe/Projects",
+            clients = clients,
+            progresses = progresses,
+            include_imported = include_imported,
+            include_archived = include_archived,
+            search_text = search_text,
+            include_deleted = include_deleted,
+            page_number = page_number,
+            page_size = page_size,
+            project_number = project_number,
+        )
 
     def get_project(
             self, 
@@ -56,36 +41,35 @@ class SubscribeProjectsAPI(DToolsSI):
             co_number: int = None, 
             aggregate_by: str = None, 
             get_adjustments_by_item: bool = None,
-            as_frame: bool = False,
         ) -> Any:
         """
         Get a specific project or change order for a given project id published by a SI user.
         """
-        params = {
-            "id": project_id,
-            "coNumber": co_number,
-            "aggregateBy": aggregate_by,
-            "getAdjustmentsByItem": get_adjustments_by_item,
-        }
-        params_no_none = remove_none_values(params)
-        
-        response = self._request("GET", "/Subscribe/Projects", params=params_no_none)
-        # if as_frame:
-        #     return pd.DataFrame(response.json())
-        return response
+        return self._get_resource_id(
+            resource = "/Subscribe/Projects",
+            id = project_id,
+            coNumber = co_number,
+            aggregateBy = aggregate_by,
+            getAdjustmentsByItem = get_adjustments_by_item,
+        )
 
     def get_project_comments(self, project_id: str, page_number: int = 1, page_size: int = 50) -> Any:
         """
         Get project comments published by a SI user.
         """
-        params = {"id": project_id, "pageNumber": page_number, "pageSize": page_size}
-        params_no_none = remove_none_values(params)
-        return self._request("GET", "/Subscribe/Projects/GetProjectComments", params=params_no_none)
+        return self._get_resource_id(
+            resource = "/Subscribe/Projects",
+            id = project_id,
+            pageNumber = page_number,
+            pageSize = page_size,
+        )
     
     def mark_project_as_imported(self, project_id: str, co_number: int = None) -> Any:
         """
         Mark a project or change order as imported for a given project id.
         """
-        params = {"id": project_id, "coNumber": co_number}
-        params_no_none = remove_none_values(params)
-        return self._request("PUT", "/Subscribe/Projects/MarkAsImported", params=params_no_none)
+        return self._mark_as_imported(
+            resource = "/Subscribe/Projects",
+            id = project_id,
+            coNumber = co_number,
+        )
