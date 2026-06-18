@@ -7,7 +7,10 @@ authors = [
     { name = "Josh Valdeleon", email = "imjbmkz@gmail.com" }
 ]
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "python-dotenv==1.2.1",
+    "requests==2.32.5",
+]
 
 [project.scripts]
 dtools-si = "dtools_si:main"
