@@ -1,7 +1,6 @@
-import dtoolssi
-from dtoolssi.subscribe.timesheets import SubscribeTimeSheetsAPI
+import dtools_si
+from dtools_si.subscribe.timesheets import SubscribeTimeSheetsAPI
 
-import pandas as pd
 from os import getenv
 from dotenv import load_dotenv
 

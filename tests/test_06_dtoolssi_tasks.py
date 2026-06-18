@@ -1,7 +1,6 @@
-import dtoolssi
-from dtoolssi.subscribe.tasks import SubscribeTasksAPI
+import dtools_si
+from dtools_si.subscribe.tasks import SubscribeTasksAPI
 
-import pandas as pd
 from os import getenv
 from dotenv import load_dotenv
 

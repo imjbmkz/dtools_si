@@ -1,7 +1,6 @@
-import dtoolssi
-from dtoolssi.subscribe.projects import SubscribeProjectsAPI
+import dtools_si
+from dtools_si.subscribe.projects import SubscribeProjectsAPI
 
-import pandas as pd
 from os import getenv
 from dotenv import load_dotenv
 

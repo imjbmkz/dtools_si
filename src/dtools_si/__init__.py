@@ -6,13 +6,13 @@ try:
 except PackageNotFoundError:
     __version__ = "unknown"
 
-from dtoolssi.client import DToolsSI
-from dtoolssi.subscribe.projects import SubscribeProjectsAPI
-from dtoolssi.subscribe.timesheets import SubscribeTimeSheetsAPI
-from dtoolssi.subscribe.tasks import SubscribeTasksAPI
-from dtoolssi.subscribe.service_orders import SubscribeServiceOrdersAPI
-from dtoolssi.subscribe.service_plans import SubscribeServicePlansAPI
-from dtoolssi.utils import remove_none_values
+from dtools_si.client import DToolsSI
+from dtools_si.subscribe.projects import SubscribeProjectsAPI
+from dtools_si.subscribe.timesheets import SubscribeTimeSheetsAPI
+from dtools_si.subscribe.tasks import SubscribeTasksAPI
+from dtools_si.subscribe.service_orders import SubscribeServiceOrdersAPI
+from dtools_si.subscribe.service_plans import SubscribeServicePlansAPI
+from dtools_si.utils import remove_none_values
 
 __all__ = [
     "__version__",

@@ -3,9 +3,8 @@ from __future__ import annotations
 
 import requests
 from typing import Any, Dict, Optional
-from abc import ABC, abstractmethod
 
-from dtoolssi.utils import remove_none_values
+from dtools_si.utils import remove_none_values
 
 class DToolsSIOLD:
     """

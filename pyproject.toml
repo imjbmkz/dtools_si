@@ -1,22 +1,17 @@
-[tool.poetry]
-name = "dtoolssi"
+[project]
+name = "dtools-si"
 version = "0.1.0"
-description = ""
-authors = ["Josh Dev <imjbmkz@gmail.com>"]
+description = "D-Tools System Integrator API Python interface"
 readme = "README.md"
-packages = [{include = "dtoolssi", from = "src"}]
+authors = [
+    { name = "Josh Valdeleon", email = "imjbmkz@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = []
 
-[tool.poetry.dependencies]
-python = "^3.11"
-requests = "^2.32.5"
-python-dotenv = "^1.2.1"
-pandas = "^3.0.1"
-sqlalchemy = "^2.0.46"
-pyodbc = "^5.3.0"
-pytest = "^9.0.2"
-loguru = "^0.7.3"
-
+[project.scripts]
+dtools-si = "dtools_si:main"
 
 [build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
+requires = ["uv_build>=0.11.20,<0.12.0"]
+build-backend = "uv_build"

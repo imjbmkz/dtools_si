@@ -1,7 +1,6 @@
-import dtoolssi
-from dtoolssi.subscribe.service_plans import SubscribeServicePlansAPI
+import dtools_si
+from dtools_si.subscribe.service_plans import SubscribeServicePlansAPI
 
-import pandas as pd
 from os import getenv
 from dotenv import load_dotenv
 

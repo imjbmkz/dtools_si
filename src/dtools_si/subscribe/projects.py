@@ -2,8 +2,8 @@
 # import pandas as pd
 from typing import Any
 
-from dtoolssi.client import DToolsSI
-from dtoolssi.utils import remove_none_values
+from dtools_si.client import DToolsSI
+from dtools_si.utils import remove_none_values
 
 class SubscribeProjectsAPI(DToolsSI):
 
