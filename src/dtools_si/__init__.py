@@ -2,7 +2,7 @@ from importlib.metadata import PackageNotFoundError, version
 
 # single source versioning from the installed package (stored in pyproject.toml)
 try:
-    __version__ = version("dtoolssi")
+    __version__ = version("dtools-si")
 except PackageNotFoundError:
     __version__ = "unknown"
 
