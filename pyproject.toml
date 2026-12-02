@@ -11,9 +11,6 @@ dependencies = [
     "requests>=2.31,<3",
 ]
 
-[project.scripts]
-dtools-si = "dtools_si:main"
-
 [build-system]
 requires = ["uv_build>=0.11.20,<0.12.0"]
 build-backend = "uv_build"
