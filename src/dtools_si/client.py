@@ -4,7 +4,7 @@ from __future__ import annotations
 import requests
 from typing import Any, Dict, Optional
 
-from dtools_si.utils import remove_none_values
+from dtools_si.utils import parse_json_body, remove_none_values
 
 class DToolsSI:
     """
@@ -20,6 +20,27 @@ class DToolsSI:
             "X-DTSI-ApiKey": api_key,   # Required authentication header
             "Content-Type": "application/json"
         }
+        self._session: Optional[requests.Session] = None
+
+    @property
+    def session(self) -> requests.Session:
+        """ Shared requests session, created on first use, so connections are reused. """
+        if self._session is None:
+            self._session = requests.Session()
+            self._session.headers.update(self.headers)
+        return self._session
+
+    def close(self) -> None:
+        """ Close the underlying HTTP session. """
+        if self._session is not None:
+            self._session.close()
+            self._session = None
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc_info) -> None:
+        self.close()
 
     def _request(
         self,
@@ -29,15 +50,14 @@ class DToolsSI:
     ) -> dict:
         """ Generic method to make API requests to the D-Tools SI API. """
         url = f"{self.BASE_URL}{path}"
-        response = requests.request(
+        response = self.session.request(
             method=method,
             url=url,
             params=params,
             timeout=self.timeout,
-            headers=self.headers
         )
         response.raise_for_status()
-        return response.json()
+        return parse_json_body(response.content)
     
     def _get_resource(
         self,

@@ -1,3 +1,5 @@
+import pytest
+
 import dtools_si
 from dtools_si.subscribe.tasks import SubscribeTasksAPI
 
@@ -8,14 +10,14 @@ load_dotenv()
 DTOOLS_API_KEY = getenv("DTOOLS_API_KEY")
 DTOOLS_TEST_TASKS_ID = getenv("DTOOLS_TEST_TASKS_ID")
 
+pytestmark = pytest.mark.skipif(not DTOOLS_API_KEY, reason="DTOOLS_API_KEY not set")
+
 def test_get_service_orders():
     client = SubscribeTasksAPI(api_key=DTOOLS_API_KEY)
     response = client.get_tasks()
-    assert response.status_code == 200
-    assert response.json() is not None
+    assert isinstance(response, dict)
 
 def test_get_service_order():
     client = SubscribeTasksAPI(api_key=DTOOLS_API_KEY)
     response = client.get_task(task_id=DTOOLS_TEST_TASKS_ID)
-    assert response.status_code == 200
-    assert response.json() is not None
+    assert isinstance(response, dict)
