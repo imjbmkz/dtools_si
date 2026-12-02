@@ -132,4 +132,4 @@ class DToolsSI:
         
         params_no_none = remove_none_values(params)
 
-        return self._request("PUT", resource+"/MarkAsImported", params=params_no_none)
+        return self._request("PUT", resource+"/MarkAsImported", params=params_no_none)
