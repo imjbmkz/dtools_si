@@ -60,7 +60,7 @@ class SubscribeProjectsAPI(DToolsSI):
         Get project comments published by a SI user.
         """
         return self._get_resource_id(
-            resource = self.resource,
+            resource = self.resource + "/GetProjectComments",
             id = project_id,
             pageNumber = page_number,
             pageSize = page_size,

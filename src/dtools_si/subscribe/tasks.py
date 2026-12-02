@@ -47,7 +47,7 @@ class SubscribeTasksAPI(DToolsSI):
         Get Mobile Install task site notes for a given task id
         """
         return self._get_resource_id(
-            resource = self.resource + "/GetMobileInstallSiteNotes",
+            resource = self.resource.replace("Tasks", "Task") + "/GetMobileInstallSiteNotes",
             id = task_id,
         )
     
@@ -66,6 +66,6 @@ class SubscribeTasksAPI(DToolsSI):
         Mark a task as imported for a given task id.
         """
         return self._mark_as_imported(
-                resource = "/Subscribe/Task/MarkAsImported",
+                resource = self.resource.replace("Tasks", "Task"),
                 id = task_id,
             )

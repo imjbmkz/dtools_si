@@ -148,6 +148,6 @@ Tests use environment variables defined in `.env`:
 
 ## Notes
 
-- All request methods return a `requests.Response` object.
+- All request methods return a `dict` object.
 - The package communicates with the D-Tools SI API at `https://api.d-tools.com/SI`.
 - Authentication is handled via the `X-DTSI-ApiKey` request header.

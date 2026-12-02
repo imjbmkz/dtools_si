@@ -6,39 +6,6 @@ from typing import Any, Dict, Optional
 
 from dtools_si.utils import remove_none_values
 
-class DToolsSIOLD:
-    """
-    Base client for interacting with the D-Tools SI API.
-    """
-
-    BASE_URL = "https://api.d-tools.com/SI"
-
-    def __init__(self, api_key: str, timeout: int = 60) -> None:
-        self.api_key = api_key
-        self.timeout = timeout
-        self.headers = {
-            "X-DTSI-ApiKey": api_key,   # Required authentication header
-            "Content-Type": "application/json"
-        }
-
-    def _request(
-        self,
-        method: str,
-        path: str,
-        params: Optional[Dict[str, Any]] = None,
-    ) -> requests.Response:
-        """ Generic method to make API requests to the D-Tools SI API. """
-        url = f"{self.BASE_URL}{path}"
-        response = requests.request(
-            method=method,
-            url=url,
-            params=params,
-            timeout=self.timeout,
-            headers=self.headers
-        )
-        response.raise_for_status()
-        return response
-    
 class DToolsSI:
     """
     Base client for interacting with the D-Tools SI API.
@@ -70,7 +37,7 @@ class DToolsSI:
             headers=self.headers
         )
         response.raise_for_status()
-        return response
+        return response.json()
     
     def _get_resource(
         self,
@@ -86,7 +53,7 @@ class DToolsSI:
         page_number: int = 1,
         page_size: int = 50,
         project_number: str = None,
-    ) -> requests.Response:
+    ) -> dict:
 
         params = {
             "includeImported": include_imported,
@@ -120,7 +87,7 @@ class DToolsSI:
         resource: str,
         id: str | int,
         **other_params
-    ) -> requests.Response:
+    ) -> dict:
         
         params = {"id": id}
 
@@ -136,7 +103,7 @@ class DToolsSI:
         resource: str,
         id: str | int,
         **other_params
-    ) -> requests.Response:
+    ) -> dict:
         
         params = {"id": id}
 
