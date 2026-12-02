@@ -17,7 +17,6 @@ The package is built around a shared base client that handles authentication, re
 ## Requirements
 
 - Python 3.11+
-- `python-dotenv==1.2.1`
 - `requests==2.32.5`
 
 ## Installation
@@ -58,8 +57,7 @@ api_key = getenv("DTOOLS_API_KEY")
 
 client = SubscribeProjectsAPI(api_key=api_key)
 response = client.get_projects(include_archived=True)
-print(response.status_code)
-print(response.json())
+print(response)
 ```
 
 ## API Summary

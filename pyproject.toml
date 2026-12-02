@@ -1,6 +1,6 @@
 [project]
 name = "dtools-si"
-version = "0.1.2"
+version = "0.2.0"
 description = "D-Tools System Integrator API Python interface"
 readme = "README.md"
 authors = [
@@ -14,3 +14,9 @@ dependencies = [
 [build-system]
 requires = ["uv_build>=0.11.20,<0.12.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "python-dotenv>=1.2.1",
+]
